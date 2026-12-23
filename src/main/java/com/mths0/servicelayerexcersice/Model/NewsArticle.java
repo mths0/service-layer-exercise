@@ -1,10 +1,7 @@
 package com.mths0.servicelayerexcersice.Model;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -40,6 +37,7 @@ public class NewsArticle {
     private boolean isPublished;
 
     @NotNull(message = "publishDate is required")
+    @FutureOrPresent(message = "date should be future of present")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime publishDate;
 }
